@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игровая комната</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🎮 Игровая комната</h1>
+
+  <nav>
+    <button class="tab active" data-game="snake">Змейка</button>
+    <button class="tab" data-game="ttt">Крестики-нолики</button>
+    <button class="tab" data-game="memory">Найди пару</button>
+    <button class="tab" data-game="sea">Морской бой</button>
+  </nav>
+
+  <section id="snake" class="game active">
+    <p>Счёт: <b id="score">0</b> · Рекорд: <b id="best">0</b></p>
+    <canvas id="canvas" width="400" height="400"></canvas>
+    <p id="snake-status">Нажмите «Старт». Управление: стрелки или WASD</p>
+    <button id="snake-start">Старт</button>
+    <div class="pad">
+      <button data-dir="up">▲</button>
+      <button data-dir="left">◀</button>
+      <button data-dir="down">▼</button>
+      <button data-dir="right">▶</button>
+    </div>
+  </section>
+
+  <section id="ttt" class="game">
+    <p id="ttt-status"></p>
+    <div id="board"></div>
+    <button id="ttt-restart">Заново</button>
+  </section>
+
+  <section id="memory" class="game">
+    <p id="memory-status"></p>
+    <div id="cards"></div>
+    <button id="memory-restart">Заново</button>
+  </section>
+
+  <section id="sea" class="game">
+    <details class="panel">
+      <summary>⚙️ Настройки</summary>
+      <form id="settings">
+        <label>Сложность компьютера
+          <select id="set-level">
+            <option value="easy">Лёгкая</option>
+            <option value="normal">Средняя</option>
+            <option value="hard">Сложная</option>
+          </select>
+        </label>
+        <label>Скорость компьютера
+          <select id="set-delay">
+            <option value="1200">Медленно</option>
+            <option value="700">Обычно</option>
+            <option value="250">Быстро</option>
+          </select>
+        </label>
+        <label>Звук <input type="checkbox" id="set-sound"></label>
+        <label>Цвет кораблей <input type="color" id="set-color"></label>
+      </form>
+    </details>
+
+    <details class="panel">
+      <summary>🌐 Играть с другом онлайн</summary>
+      <p><button id="net-create">Создать комнату</button></p>
+      <p>
+        <input id="net-code" inputmode="numeric" maxlength="6" placeholder="Код комнаты">
+        <button id="net-join">Войти</button>
+      </p>
+      <p id="net-status"></p>
+      <button id="net-leave" hidden>Выйти из комнаты</button>
+    </details>
+
+    <p id="sea-status"></p>
+    <div class="fields">
+      <div>
+        <h3>Поле противника</h3>
+        <div id="enemy-field" class="field"></div>
+        <div id="enemy-fleet" class="fleet"></div>
+      </div>
+      <div>
+        <h3>Ваше поле</h3>
+        <div id="my-field" class="field"></div>
+        <div id="my-fleet" class="fleet"></div>
+      </div>
+    </div>
+    <button id="sea-restart">Новая расстановка</button>
+  </section>
+
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="sea.js"></script>
+</body>
+</html>
